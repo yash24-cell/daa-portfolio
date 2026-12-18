@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yash Payappanavar – DAA Portfolio</title>
+<meta name="claude:search" content="Personal portfolio for a Design and Analysis of Algorithms course with a sidebar notebook layout. Pick a topic from Part A (theory) or Part B (lab) to read notes, pseudocode, C++ code, complexity and comparisons, and tick off sections on a progress tracker. Light graph-paper look with teal and amber accents.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f1ea;--grid:#e6e1d4;--panel:#fffdf8;--line:#d8d1be;--text:#1d2a2a;--mute:#5d6b69;--acc:#0f766e;--hi:#f5b83d;--code:#f0ece0;--side:#12302e;--sidet:#d7ece8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a19;--grid:#16282600;--panel:#152524;--line:#2b4543;--text:#e6f1ee;--mute:#92aaa6;--acc:#4fd1c0;--hi:#f5b83d;--code:#0c1615;--side:#091413;--sidet:#bfe0da}}
+:root[data-theme="dark"]{--bg:#0f1a19;--grid:#16282600;--panel:#152524;--line:#2b4543;--text:#e6f1ee;--mute:#92aaa6;--acc:#4fd1c0;--hi:#f5b83d;--code:#0c1615;--side:#091413;--sidet:#bfe0da}
+*{box-sizing:border-box}html{scroll-padding-top:20px}
+body{margin:0;color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.layout{display:flex;min-height:100vh}
+aside{width:270px;flex:none;background:var(--side);color:var(--sidet);padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside .me{font:700 18px 'Space Grotesk',sans-serif;color:#fff;margin-bottom:2px}
+aside .srn{font:12px 'IBM Plex Mono',monospace;color:var(--hi);margin-bottom:16px}
+aside h5{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.16em;margin:20px 0 6px;color:#7fb5ac}
+aside a{display:flex;justify-content:space-between;gap:8px;color:var(--sidet);text-decoration:none;padding:7px 10px;border-radius:8px;font-size:14px}
+aside a:hover{background:rgba(255,255,255,.07)}aside a.on{background:var(--hi);color:#1b1500;font-weight:600}
+aside a i{font:normal 11px 'IBM Plex Mono',monospace;opacity:.8}
+.bar{height:6px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden;margin-top:6px}.bar b{display:block;height:100%;background:var(--hi);width:0}
+main{flex:1;min-width:0;max-width:960px;padding:36px 30px 70px}
+.hero h1{font:700 clamp(40px,7vw,72px)/1.05 'Space Grotesk',sans-serif;margin:8px 0 12px;letter-spacing:-.02em}
+.hero mark{background:linear-gradient(transparent 58%,var(--hi) 58%);color:inherit;padding:0 4px}
+.lbl{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
+.term{background:var(--side);color:#bff3e8;border-radius:12px;padding:16px 18px;font:14px/1.7 'IBM Plex Mono',monospace;margin:22px 0;overflow-x:auto}
+.term span{color:var(--hi)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.facts small{display:block;font:600 11px 'IBM Plex Mono',monospace;color:var(--acc);letter-spacing:.14em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;padding:16px 18px}
+.card:hover{border-left-color:var(--hi);box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.card h3{margin:2px 0 4px;font:700 19px 'Space Grotesk',sans-serif}.card p{margin:0;color:var(--mute);font-size:14px}
+.chip{display:inline-block;font:600 12px 'IBM Plex Mono',monospace;background:var(--hi);color:#1b1500;border-radius:999px;padding:2px 10px;margin-top:8px}
+h2{font:700 32px 'Space Grotesk',sans-serif;margin:6px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 6px}
+.tabs{display:flex;gap:8px;margin:12px 0 4px}.tabs a{padding:6px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--text);background:var(--panel);font-size:14px}.tabs a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:14px;padding:4px 20px 18px}
+.sh{display:flex;align-items:center;gap:10px;margin:14px 0 6px}
+.sh h4{margin:0;font:700 14px 'IBM Plex Mono',monospace;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;flex:1}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.55 'IBM Plex Mono',monospace;margin:8px 0}
+.ph{border:2px dashed var(--line);border-radius:10px;padding:16px;color:var(--mute);font-size:14px;text-align:center;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}th{color:var(--acc)}
+footer{padding:22px 30px;color:var(--mute);font-size:13px}
+.th{background:none;border:1px solid rgba(255,255,255,.25);color:var(--sidet);border-radius:8px;padding:5px 10px;cursor:pointer;margin-top:18px;font-size:12px}
+@media(max-width:760px){.layout{flex-direction:column}aside{width:100%;height:auto;position:static}main{padding:24px 16px 50px}}
+</style>
+</head>
+<body>
+<div class="layout"><aside id="side"></aside><main id="app"></main></div>
+<footer>© 2026 Yash Payappanavar · SRN 02FE26BCS407 · DAA Self-Learning Portfolio</footer>
+<script>
+const T=[
+{id:'master',n:'Master Theorem',s:'Recurrences of divide-and-conquer',
+intro:'Divide-and-conquer algorithms split a problem into smaller subproblems, solve them recursively and combine the results. Their running time is naturally a recurrence, and the Master Theorem solves the common ones directly.',
+desc:'For T(n) = aT(n/b) + f(n) with a ≥ 1, b > 1, compare f(n) with n^(log_b a).\nCase 1: f(n) = O(n^(log_b a − ε)) → T(n) = Θ(n^(log_b a)).\nCase 2: f(n) = Θ(n^(log_b a)) → T(n) = Θ(n^(log_b a) · log n).\nCase 3: f(n) = Ω(n^(log_b a + ε)) and a·f(n/b) ≤ c·f(n) for some c < 1 → T(n) = Θ(f(n)).',
+ex:['T(n) = 2T(n/2) + n (merge sort): n^(log₂2) = n = f(n) → Case 2 → Θ(n log n).','T(n) = 8T(n/2) + n² : n^(log₂8) = n³ > n² → Case 1 → Θ(n³).','T(n) = 2T(n/2) + n² : n² dominates n → Case 3 → Θ(n²).'],
+algo:'Solve(a, b, f):\n  c ← log_b(a)\n  if f(n) grows slower than n^c : return Θ(n^c)\n  if f(n) grows same as n^c     : return Θ(n^c · log n)\n  if f(n) grows faster (regular): return Θ(f(n))',
+apps:'Analysing merge sort, binary search, Strassen, closest pair of points, FFT and any divide-and-conquer design.'},
+{id:'strassen',n:"Strassen's Matrix Multiplication",s:'Divide and conquer · 7 multiplications',lab:1,
+intro:'Conventional multiplication of two n×n matrices takes Θ(n³). In 1969 Volker Strassen showed it can be done with fewer recursive multiplications.',
+desc:'Split each matrix into four n/2 × n/2 blocks. Instead of 8 block multiplications, compute 7 products P1…P7 using additions and subtractions, then assemble C11 = P5+P4−P2+P6, C12 = P1+P2, C21 = P3+P4, C22 = P5+P1−P3−P7. Recurrence: T(n) = 7T(n/2) + Θ(n²) → Θ(n^log₂7) ≈ Θ(n^2.807) by the Master Theorem (Case 1).',
+ex:['2×2 example: A=[[1,2],[3,4]], B=[[5,6],[7,8]] → C=[[19,22],[43,50]].','4×4 example using two levels of recursion (scan and upload).','Comparison of multiplication counts for n = 2, 4, 8 : 8, 64, 512 vs 7, 49, 343.'],
+algo:'Strassen(A, B, n):\n  if n = 1 return A·B\n  split A, B into 2×2 blocks\n  compute P1..P7 recursively (10 matrix add/sub)\n  combine into C11, C12, C21, C22\n  return C',
+apps:'Large-scale linear algebra, graphics, scientific computing; the idea led to asymptotically faster algorithms (Coppersmith–Winograd family).',
+prob:'Multiply two n×n matrices (n a power of 2) using Strassen and compare with the standard triple loop.',
+code:`#include <bits/stdc++.h>
+using namespace std;
+typedef vector<vector<int>> M;
+M add(M a, const M& b, int s = 1) {            // a + s*b
+  for (size_t i = 0; i < a.size(); i++)
+    for (size_t j = 0; j < a.size(); j++) a[i][j] += s * b[i][j];
+  return a;
+}
+M strassen(const M& A, const M& B) {
+  int n = A.size();
+  if (n == 1) return {{A[0][0] * B[0][0]}};
+  int h = n / 2;
+  M a[4], b[4];
+  for (int k = 0; k < 4; k++) a[k] = b[k] = M(h, vector<int>(h));
+  for (int i = 0; i < h; i++) for (int j = 0; j < h; j++) {   // split into blocks
+    a[0][i][j]=A[i][j];   a[1][i][j]=A[i][j+h];   a[2][i][j]=A[i+h][j];   a[3][i][j]=A[i+h][j+h];
+    b[0][i][j]=B[i][j];   b[1][i][j]=B[i][j+h];   b[2][i][j]=B[i+h][j];   b[3][i][j]=B[i+h][j+h];
+  }
+  M p1 = strassen(a[0], add(b[1], b[3], -1)), p2 = strassen(add(a[0], a[1]), b[3]),
+    p3 = strassen(add(a[2], a[3]), b[0]),     p4 = strassen(a[3], add(b[2], b[0], -1)),
+    p5 = strassen(add(a[0], a[3]), add(b[0], b[3])),
+    p6 = strassen(add(a[1], a[3], -1), add(b[2], b[3])),
+    p7 = strassen(add(a[0], a[2], -1), add(b[0], b[1]));
+  M c11 = add(add(p5, p4), add(p6, p2, -1)), c12 = add(p1, p2),
+    c21 = add(p3, p4), c22 = add(add(p5, p1), add(p3, p7), -1);
+  M C(n, vector<int>(n));
+  for (int i = 0; i < h; i++) for (int j = 0; j < h; j++) {
+    C[i][j]=c11[i][j]; C[i][j+h]=c12[i][j]; C[i+h][j]=c21[i][j]; C[i+h][j+h]=c22[i][j];
+  }
+  return C;
+}`,
+tests:[['Normal','2×2 [[1,2],[3,4]]·[[5,6],[7,8]]','[[19,22],[43,50]]'],['Boundary','1×1 [[3]]·[[4]]','[[12]]'],['Special','Identity × any matrix','Same matrix']],
+cx:'Best = average = worst = Θ(n^2.807) time; O(n²) extra space per level. Standard method: Θ(n³).',
+cmp:'Strassen wins for large n (usually n ≳ 64–128) but has larger constants and extra memory, so conventional multiplication is faster for small matrices.',
+concl:'Strassen reduces the exponent from 3 to about 2.81, with a practical crossover size.'},
+{id:'combinatorial',n:'Generating Combinatorial Objects',s:'Permutations · combinations · subsets',lab:1,
+intro:'Many problems require enumerating every arrangement or selection of items: permutations, combinations and subsets form the base of exhaustive search and backtracking.',
+desc:'Permutations: n! orderings (e.g. Johnson–Trotter, lexicographic or Heap\'s method). Combinations: C(n,k) selections of k items. Subsets: 2ⁿ subsets, generated via bit strings 0…2ⁿ−1 or by squashed ordering. The output size itself fixes the lower bound for complexity.',
+ex:['Permutations of {1,2,3}: 123, 132, 213, 231, 312, 321 (6).','Combinations C(4,2) of {a,b,c,d}: ab, ac, ad, bc, bd, cd (6).','Subsets of {a,b,c}: ∅, a, b, ab, c, ac, bc, abc (8).'],
+algo:'Permute(a, i):\n  if i = n−1 : output a\n  for j ← i to n−1:\n    swap(a[i], a[j]); Permute(a, i+1); swap(a[i], a[j])\n\nSubsets(n): for mask ← 0 to 2ⁿ−1: output items whose bit is 1',
+apps:'Brute-force search, password testing, scheduling, test-case generation, TSP and knapsack on small inputs.',
+prob:'Generate all permutations, all k-combinations and all subsets of a set of n distinct elements.',
+code:`#include <bits/stdc++.h>
+using namespace std;
+void permute(vector<int>& a, int i) {          // Θ(n·n!)
+  if (i == (int)a.size()) { for (int x : a) cout << x << ' '; cout << '\\n'; return; }
+  for (int j = i; j < (int)a.size(); j++) {
+    swap(a[i], a[j]); permute(a, i + 1); swap(a[i], a[j]);   // choose, recurse, undo
+  }
+}
+void combine(int n, int k, int start, vector<int>& cur) {    // Θ(k·C(n,k))
+  if ((int)cur.size() == k) { for (int x : cur) cout << x << ' '; cout << '\\n'; return; }
+  for (int i = start; i <= n; i++) { cur.push_back(i); combine(n, k, i + 1, cur); cur.pop_back(); }
+}
+void subsets(int n) {                          // Θ(n·2^n) using bitmasks
+  for (int m = 0; m < (1 << n); m++) {
+    cout << "{ "; for (int b = 0; b < n; b++) if (m >> b & 1) cout << b + 1 << ' '; cout << "}\\n";
+  }
+}`,
+tests:[['Normal','n=3 permutations','6 lines'],['Boundary','n=0 / n=1 subsets','1 / 2 subsets'],['Special','k=0 and k=n combinations','1 each']],
+cx:'Permutations Θ(n·n!), combinations Θ(k·C(n,k)), subsets Θ(n·2ⁿ). Space O(n) recursion stack.',
+cmp:'Recursive backtracking and iterative (bitmask / next_permutation) approaches have the same asymptotic cost; the bitmask method is simplest for subsets.',
+concl:'Output size grows exponentially or factorially, so these are only practical for small n.'},
+{id:'topological',n:'Topological Sorting (DFS)',s:'Ordering a DAG',lab:1,
+intro:'Dependencies such as course prerequisites or build steps form a directed graph. A topological ordering lists vertices so that every edge u→v has u before v. It exists only for directed acyclic graphs (DAGs).',
+desc:'Run DFS over the graph. When a vertex finishes (all its descendants explored), push it onto a stack. The reverse of the finishing order is a valid topological order. A back edge found during DFS indicates a cycle, so no order exists.',
+ex:['Edges 5→2, 5→0, 4→0, 4→1, 2→3, 3→1: order 5 4 2 3 1 0.','Course graph: Maths → DAA, Programming → DS → DAA.','Graph with cycle A→B→C→A: back edge detected, no ordering.'],
+algo:'DFS-TopoSort(G):\n  mark all vertices unvisited; stack S ← empty\n  for each vertex v: if unvisited: dfs(v)\n  return S popped in order\ndfs(v): mark v visited\n  for each neighbour w: if unvisited: dfs(w)\n  push v on S',
+apps:'Build systems (make), task scheduling, course planning, spreadsheet cell evaluation, package dependency resolution.',
+prob:'Given a directed graph with V vertices and E edges, output a topological ordering or report a cycle.',
+code:`#include <bits/stdc++.h>
+using namespace std;
+vector<vector<int>> adj;
+vector<int> state, order_;                     // 0 = new, 1 = in progress, 2 = done
+bool cyc = false;
+void dfs(int u) {
+  state[u] = 1;
+  for (int v : adj[u]) {
+    if (state[v] == 1) cyc = true;             // back edge => cycle
+    else if (state[v] == 0) dfs(v);
+  }
+  state[u] = 2; order_.push_back(u);           // finish time order
+}
+int main() {
+  int n, m; cin >> n >> m; adj.assign(n, {}); state.assign(n, 0);
+  while (m--) { int u, v; cin >> u >> v; adj[u].push_back(v); }
+  for (int i = 0; i < n; i++) if (!state[i]) dfs(i);
+  if (cyc) { cout << "Cycle detected\\n"; return 0; }
+  reverse(order_.begin(), order_.end());
+  for (int x : order_) cout << x << ' ';
+}`,
+tests:[['Normal','6 vertices, 6 edges DAG','Valid order'],['Boundary','1 vertex, 0 edges','0'],['Special','Cycle 0→1→2→0','Cycle detected']],
+cx:'Θ(V + E) time for adjacency lists in best, average and worst case; O(V) space.',
+cmp:'Kahn\'s algorithm (in-degree / BFS) has the same Θ(V+E) cost and detects cycles via leftover vertices.',
+concl:'DFS gives a clean linear-time ordering and detects cycles for free.'},
+{id:'skiplist',n:'Skip Lists',s:'Probabilistic search structure',lab:1,
+intro:'A skip list is a layered linked list that gives expected logarithmic search, insert and delete without the rotations needed by balanced trees (William Pugh, 1990).',
+desc:'Level 0 holds all keys in sorted order. Each higher level is a random "express lane": a node is promoted to the next level with probability p = ½. Search starts at the top-left, moves right while the next key is smaller, otherwise drops down a level. Expected height is O(log n).',
+ex:['Search 7 in levels L2: 3→9, L1: 3→7→9, L0: 3→5→7: found in 3 hops.','Insert 6: random level 1, splice between 5 and 7 on levels 0 and 1.','Delete 9: unlink it from every level where it appears.'],
+algo:'Search(k): x ← head\n  for level ← top down to 0:\n    while x.next[level].key < k: x ← x.next[level]\n  x ← x.next[0]; return x.key = k\n\nInsert(k): record update[] while searching\n  lvl ← random level; link new node at levels 0..lvl',
+apps:'Redis sorted sets, LevelDB/RocksDB memtables, concurrent ordered maps (Java ConcurrentSkipListMap).',
+prob:'Implement a skip list with insert, search and delete and compare it with a balanced search tree (std::set).',
+code:`#include <bits/stdc++.h>
+using namespace std;
+const int MAXL = 16;
+struct Node { int key; vector<Node*> nxt; Node(int k, int l) : key(k), nxt(l, nullptr) {} };
+struct SkipList {
+  Node* head = new Node(INT_MIN, MAXL); int lvl = 1;
+  int randLevel() { int l = 1; while (rand() % 2 && l < MAXL) l++; return l; }
+  bool search(int k) {
+    Node* x = head;
+    for (int i = lvl - 1; i >= 0; i--) while (x->nxt[i] && x->nxt[i]->key < k) x = x->nxt[i];
+    x = x->nxt[0]; return x && x->key == k;
+  }
+  void insert(int k) {
+    vector<Node*> up(MAXL, head); Node* x = head;
+    for (int i = lvl - 1; i >= 0; i--) { while (x->nxt[i] && x->nxt[i]->key < k) x = x->nxt[i]; up[i] = x; }
+    int l = randLevel(); lvl = max(lvl, l); Node* n = new Node(k, l);
+    for (int i = 0; i < l; i++) { n->nxt[i] = up[i]->nxt[i]; up[i]->nxt[i] = n; }
+  }
+  void erase(int k) {
+    vector<Node*> up(MAXL, head); Node* x = head;
+    for (int i = lvl - 1; i >= 0; i--) { while (x->nxt[i] && x->nxt[i]->key < k) x = x->nxt[i]; up[i] = x; }
+    x = x->nxt[0]; if (!x || x->key != k) return;
+    for (int i = 0; i < lvl; i++) if (up[i]->nxt[i] == x) up[i]->nxt[i] = x->nxt[i];
+    delete x;
+  }
+};`,
+tests:[['Normal','Insert 3,7,9 then search 7','Found'],['Boundary','Search in empty list','Not found'],['Special','Insert duplicate / delete missing key','Handled safely']],
+cx:'Expected O(log n) for search, insert and delete; worst case O(n) (very unlikely). Expected space O(n).',
+cmp:'Compared with std::set (red-black tree): similar O(log n) operations; skip lists are simpler to code and easier to make concurrent, trees give worst-case guarantees.',
+concl:'Skip lists trade deterministic balance for simplicity and good expected performance.'},
+{id:'boyermoore',n:'Boyer–Moore Pattern Matching',s:'Space-time trade-off',lab:1,
+intro:'String matching looks for a pattern P of length m in a text T of length n. Boyer–Moore compares from right to left and uses precomputed tables to skip large parts of the text.',
+desc:'Bad-character heuristic: on a mismatch, shift the pattern so the mismatched text character aligns with its last occurrence in P (or past it if absent). Good-suffix heuristic: shift so a matched suffix re-aligns with another occurrence in P. The larger shift is used. The tables take O(m + σ) space.',
+ex:['T = "HERE IS A SIMPLE EXAMPLE", P = "EXAMPLE": bad-character shifts jump several positions.','T = "ABAAABCD", P = "ABC": mismatch on A shifts by 2.','T = "AAAAAAAA", P = "BAA": worst case for the heuristic.'],
+algo:'BadCharTable(P): last[c] ← −1; last[P[i]] ← i\nSearch(T, P):\n  s ← 0\n  while s ≤ n − m:\n    j ← m − 1\n    while j ≥ 0 and P[j] = T[s+j]: j ← j − 1\n    if j < 0: report s; s ← s + 1\n    else s ← s + max(1, j − last[T[s+j]])',
+apps:'Text editors (find), grep, intrusion detection, bioinformatics sequence search.',
+prob:'Find all occurrences of pattern P in text T using Boyer–Moore (bad-character) and compare with brute force.',
+code:`#include <bits/stdc++.h>
+using namespace std;
+vector<int> boyerMoore(const string& T, const string& P) {
+  int n = T.size(), m = P.size(); vector<int> res, last(256, -1);
+  for (int i = 0; i < m; i++) last[(unsigned char)P[i]] = i;   // bad-character table
+  int s = 0;
+  while (s <= n - m) {
+    int j = m - 1;
+    while (j >= 0 && P[j] == T[s + j]) j--;                    // compare right to left
+    if (j < 0) { res.push_back(s); s++; }
+    else s += max(1, j - last[(unsigned char)T[s + j]]);
+  }
+  return res;
+}
+vector<int> bruteForce(const string& T, const string& P) {
+  vector<int> res; int n = T.size(), m = P.size();
+  for (int s = 0; s + m <= n; s++) { int j = 0; while (j < m && T[s+j] == P[j]) j++; if (j == m) res.push_back(s); }
+  return res;
+}`,
+tests:[['Normal','T=ABAAABCD, P=ABC','Index 4'],['Boundary','Pattern longer than text','No match'],['Special','Repeated chars T=AAAA, P=AA','0, 1, 2']],
+cx:'Preprocessing O(m + σ). Best case O(n/m), average roughly O(n), worst case O(nm) (O(n) with the full good-suffix rule). Brute force is O(nm).',
+cmp:'On natural text and large alphabets Boyer–Moore examines far fewer characters than brute force; the gap shrinks on small alphabets such as DNA.',
+concl:'Skipping via precomputed tables makes Boyer–Moore a fast practical search algorithm.'},
+{id:'tsp',n:'Traveling Salesperson (Branch & Bound)',s:'Intractability and pruning',lab:1,
+intro:'The Traveling Salesperson Problem asks for the shortest tour that visits every city once and returns to the start. It is NP-hard, so exact solutions are exponential in the worst case.',
+desc:'Branch and bound builds a state-space tree where each node is a partial path. A lower bound for a node is computed (for example, the sum of the two smallest edges at each vertex divided by 2, or a reduced cost matrix). If the bound is not smaller than the best tour found so far, the node is pruned and its subtree is skipped.',
+ex:['4 cities with distance matrix: best tour 10 found; nodes with bound ≥ 10 pruned.','5 cities (scan and upload the state-space tree).','Symmetric 4-city instance showing two pruned branches.'],
+algo:'TSP-BB(start):\n  best ← ∞\n  explore(path, cost, level):\n    if level = n: best ← min(best, cost + d[last][start])\n    for each unvisited city c:\n      if bound(path + c) < best: explore(path + c, ...)\n  return best',
+apps:'Logistics routing, circuit-board drilling, DNA sequencing, delivery planning.',
+prob:'Given a distance matrix for n cities, find the minimum-cost tour using branch and bound and compare with brute force on small n.',
+code:`#include <bits/stdc++.h>
+using namespace std;
+int n, best = INT_MAX; vector<vector<int>> d;
+vector<int> path_, vis;
+// lower bound: cost so far + cheapest outgoing edge for every unvisited city
+int bound(int cost) {
+  int b = cost;
+  for (int i = 0; i < n; i++) if (!vis[i]) {
+    int mn = INT_MAX; for (int j = 0; j < n; j++) if (i != j) mn = min(mn, d[i][j]);
+    b += mn;
+  }
+  return b;
+}
+void solve(int u, int cnt, int cost) {
+  if (cnt == n) { best = min(best, cost + d[u][0]); return; }
+  for (int v = 1; v < n; v++) if (!vis[v]) {
+    int c = cost + d[u][v];
+    vis[v] = 1;
+    if (bound(c) < best) solve(v, cnt + 1, c);   // prune non-promising nodes
+    vis[v] = 0;
+  }
+}
+int main() { cin >> n; d.assign(n, vector<int>(n)); vis.assign(n, 0); vis[0] = 1;
+  for (auto& r : d) for (int& x : r) cin >> x;
+  solve(0, 1, 0); cout << "Min cost: " << best << "\\n"; }`,
+tests:[['Normal','4 cities classic matrix','Min cost 80'],['Boundary','n = 2','2·d[0][1]'],['Special','All distances equal','(n)·d']],
+cx:'Worst case O(n!) like brute force; good bounds prune most of the tree in practice. Space O(n) recursion.',
+cmp:'Brute force checks all (n−1)! tours; branch and bound reaches the same optimum while visiting far fewer nodes on small inputs.',
+concl:'Pruning makes exact TSP feasible for small and moderate n, but it remains intractable in general.'}
+];
+
+const GP={a:[['i','Master Theorem',['master']],['ii','Classic Algorithm Design Paradigm',['strassen','combinatorial','topological']],['iii','Advanced Structured Data Management',['skiplist']],['iv','Dynamic Programming &amp; Space-Time Tradeoffs',['boyermoore']],['v','Limitations of Algorithm Power, Backtracking &amp; Intractability',['tsp']]],
+b:[['1','Classic Algorithm Design Paradigms',['strassen','combinatorial','topological']],['2','Advanced Structured Data Management',['skiplist']],['3','String Processing &amp; Space-Time Trade-offs',['boyermoore']],['4','Backtracking, Branch-and-Bound &amp; Intractability',['tsp']]]};
+const CHIP={master:'Θ(n^log_b a)',strassen:'Θ(n^2.81)',combinatorial:'Θ(n·n!)',topological:'Θ(V+E)',skiplist:'O(log n) expected',boyermoore:'≈ O(n/m) best',tsp:'O(n!) worst'};
+const SOL={
+master:[['T(n) = 2T(n/2) + n  (merge sort)','a = 2, b = 2, f(n) = n\nn^(log_b a) = n^(log₂2) = n\nf(n) = Θ(n) → Case 2','T(n) = Θ(n log n)'],
+['T(n) = 8T(n/2) + n²','a = 8, b = 2 → n^(log₂8) = n³\nf(n) = n² = O(n^(3−1)) → Case 1','T(n) = Θ(n³)'],
+['T(n) = 2T(n/2) + n²','a = 2, b = 2 → n^(log₂2) = n\nf(n) = n² = Ω(n^(1+1)) → Case 3\nRegularity: 2·(n/2)² = n²/2 ≤ ½·n²  (c = ½)','T(n) = Θ(n²)'],
+['T(n) = T(n/2) + 1  (binary search)','a = 1, b = 2 → n^(log₂1) = n⁰ = 1\nf(n) = 1 = Θ(1) → Case 2','T(n) = Θ(log n)']],
+strassen:[['A = [[1,2],[3,4]], B = [[5,6],[7,8]]','P1 = 1·(6−8) = −2      P2 = (1+2)·8 = 24\nP3 = (3+4)·5 = 35      P4 = 4·(7−5) = 8\nP5 = (1+4)(5+8) = 65   P6 = (2−4)(7+8) = −30\nP7 = (1−3)(5+6) = −22\nC11 = P5+P4−P2+P6 = 19   C12 = P1+P2 = 22\nC21 = P3+P4 = 43         C22 = P5+P1−P3−P7 = 50','C = [[19,22],[43,50]]'],
+['A = [[2,0],[1,3]], B = [[1,4],[2,1]]','P1 = 2·(4−1) = 6       P2 = (2+0)·1 = 2\nP3 = (1+3)·1 = 4       P4 = 3·(2−1) = 3\nP5 = (2+3)(1+1) = 10   P6 = (0−3)(2+1) = −9\nP7 = (2−1)(1+4) = 5\nC11 = 10+3−2−9 = 2   C12 = 6+2 = 8\nC21 = 4+3 = 7        C22 = 10+6−4−5 = 7\nCheck with standard method: [[2,8],[7,7]] ✓','C = [[2,8],[7,7]]'],
+['Count scalar multiplications for n = 2, 4, 8','Standard: n³ = 8, 64, 512\nStrassen: 7^(log₂n) = 7, 49, 343\nRecurrence M(n) = 7·M(n/2), M(1) = 1','Strassen saves ≈ 33% at n = 8']],
+combinatorial:[['Permutations of {1,2,3} (swap method)','permute(a,0): i=0 → swap with j = 0,1,2\n[1,2,3] → 123, 132\n[2,1,3] → 213, 231\n[3,2,1] → 321, 312','6 = 3! permutations: 123 132 213 231 321 312'],
+['Combinations C(4,2) of {1,2,3,4}','start=1: pick 1 → add 2,3,4 → 12 13 14\nstart=2: pick 2 → add 3,4 → 23 24\nstart=3: pick 3 → add 4 → 34','6 combinations: 12 13 14 23 24 34'],
+['Subsets of {1,2,3} using bitmasks 0…7','0={}  1={1}  2={2}  3={1,2}\n4={3}  5={1,3}  6={2,3}  7={1,2,3}','8 = 2³ subsets']],
+topological:[['Edges: 5→2, 5→0, 4→0, 4→1, 2→3, 3→1 (vertices 0–5)','dfs(0): finish 0   dfs(1): finish 1\ndfs(2) → 3 → 1 (visited): finish 3, finish 2\ndfs(4): finish 4   dfs(5): finish 5\nFinish order: 0 1 3 2 4 5 → reverse it','Order: 5 4 2 3 1 0'],
+['Courses: Maths→DAA, Programming→DS, DS→DAA','dfs(Maths) → DAA: finish DAA, finish Maths\ndfs(Programming) → DS → DAA (visited): finish DS, finish Programming\nFinish order: DAA Maths DS Programming → reverse','Order: Programming, DS, Maths, DAA'],
+['Edges 0→1, 1→2, 2→0 (cycle)','dfs(0) state=1 → dfs(1) → dfs(2)\n2→0: vertex 0 is still in progress → back edge','Cycle detected, no topological order']],
+skiplist:[['L2: 3   L1: 3→7   L0: 3→5→7→9.  Search 7','L2: 3 < 7 → move to 3; next is null → drop\nL1: next of 3 is 7, not < 7 → drop\nL0: 5 < 7 → move to 5; next is 7 → stop\nx.next[0] = 7','Found 7'],
+['Insert 6 into the list above (random level 2)','up[2] = 3, up[1] = 3, up[0] = 5\nL1: 3→6→7    L0: 3→5→6→7→9','L0: 3 5 6 7 9   L1: 3 6 7   L2: 3'],
+['Delete 7 from that list','up[2] = 3, up[1] = 6, up[0] = 6\nUnlink 7: L1: 6→(null), L0: 6→9','L0: 3 5 6 9   L1: 3 6   L2: 3']],
+boyermoore:[['T = ABAAABCD, P = ABC   (last: A=0, B=1, C=2)','s=0: C≠A at j=2 → shift 2−last[A] = 2\ns=2: C≠A at j=2 → shift 2\ns=4: C=C, B=B, A=A → match at 4\ns=5: C≠D, D not in P → shift 3 → end','Match at index 4  (6 comparisons)'],
+['T = THIS IS A TEST, P = TEST   (last: T=3, E=1, S=2)','s=0: T≠S → shift 3−2 = 1\ns=1: T≠space (not in P) → shift 4\ns=5: T≠A (not in P) → shift 4\ns=9: T≠S → shift 1\ns=10: all 4 characters match','Match at index 10  (5 alignments vs 11 for brute force)'],
+['T = AAAAAAAA, P = BAA   (last: B=0, A=2)','Mismatch occurs at j=0 each time\nbad-character shift = 0−2 = −2 → use max(1, −2) = 1\n6 alignments × 3 comparisons = 18 comparisons','No match (shows the O(nm) worst case)']],
+tsp:[['4 cities, distance matrix (0-indexed)\n0: 0 10 15 20\n1: 10 0 35 25\n2: 15 35 0 30\n3: 20 25 30 0','Start 0, bound = cost + cheapest out-edge of each unvisited city\n0→1→2→3: cost 95, best = 95\n0→1→3→2: cost 80, best = 80\n0→2→…: bounds 45, 70, 75 → explored, no improvement\n0→3→1→2: bound 80 ≥ best 80 → pruned\n0→3→2→1: bound 85 ≥ 80 → pruned','Best tour 0→1→3→2→0, cost 80'],
+['Same instance, brute force: all (4−1)! = 6 tours','0-1-2-3: 95    0-1-3-2: 80    0-2-1-3: 95\n0-2-3-1: 80    0-3-1-2: 95    0-3-2-1: 95','Minimum = 80'],
+['3 cities: d01 = 2, d02 = 9, d12 = 6','Tour 0→1→2→0 = 2+6+9 = 17\nTour 0→2→1→0 = 9+6+2 = 17 (same tour reversed)\nBound for 0→2: 9 + 2 = 11 < 17, so it is explored','Minimum = 17']]
+};
+const GR={
+strassen:{h:['n','Standard n³','Strassen n^2.807'],ns:[2,4,8,16,32,64,128,256],f:[n=>n**3,n=>n**Math.log2(7)]},
+combinatorial:{h:['n','Subsets n·2ⁿ','Permutations n·n!'],ns:[3,4,5,6,7,8,9,10],f:[n=>n*2**n,n=>{let r=n;for(let i=2;i<=n;i++)r*=i;return r}]},
+topological:{h:['V (with E = 2V)','DFS: V + E','Matrix scan: V²'],ns:[10,50,100,500,1000,5000],f:[n=>3*n,n=>n*n]},
+skiplist:{h:['n','Skip list ≈ 2·log₂n','Balanced tree ≈ log₂n'],ns:[10,100,1000,1e4,1e5,1e6],f:[n=>2*Math.log2(n),n=>Math.log2(n)]},
+boyermoore:{h:['Text length n (m = 8)','Brute force worst n·m','Boyer–Moore best n/m'],ns:[100,1000,1e4,1e5,1e6],f:[n=>n*8,n=>n/8]},
+tsp:{h:['Cities n','Brute force (n−1)!','DP reference n²·2ⁿ'],ns:[4,6,8,10,12,14],f:[n=>{let r=1;for(let i=2;i<n;i++)r*=i;return r},n=>n*n*2**n]}};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=x=>x>=1e9?x.toExponential(2):(Math.round(x*10)/10).toLocaleString('en-IN');
+const app=document.getElementById('app'),side=document.getElementById('side');let cur='';
+const byId=id=>T.find(t=>t.id===id);
+function drawSide(){
+ const g=p=>GP[p].map(([k,n,ids])=>`<div style="font-size:11px;opacity:.7;margin:10px 4px 2px">${k}. ${n}</div>`+ids.map(id=>`<a href="#${p}-${id}" class="${cur===p+'-'+id?'on':''}"><span>${byId(id).n.replace(/ \(.*\)/,'')}</span></a>`).join('')).join('');
+ side.innerHTML=`<div class="me">Yash Payappanavar</div><div class="srn">02FE26BCS407</div>
+ <a href="#home" class="${cur==='home'?'on':''}"><span>⌂ Home</span></a>
+ <h5><a href="#a" style="padding:0;color:inherit">PART A · THEORY</a></h5>${g('a')}<h5><a href="#b" style="padding:0;color:inherit">PART B · LAB</a></h5>${g('b')}
+ <button class="th" onclick="var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'">◐ Toggle theme</button>`;
+}
+function home(){
+ app.innerHTML=`<section class="hero"><div class="lbl">Design and Analysis of Algorithms · Semester III</div>
+ <h1>Yash <mark>Payappanavar</mark></h1>
+ <p class="sub" style="font-size:18px;max-width:560px">Break it down, solve it small, prove it fast. My notebook for algorithm design, analysis and experiments.</p>
+ <div class="term"><span>$</span> ./portfolio<br>int main() { while (!solved) learn(); return 0; }</div>
+ <div class="facts"><div><small>NAME</small>Yash Payappanavar</div><div><small>SRN</small><span style="font-family:'IBM Plex Mono',monospace">02FE26BCS407</span></div><div><small>SUBJECT</small>Design and Analysis of Algorithms</div><div><small>INSTITUTION</small>KLE Technological University</div></div></section>
+ <h2 style="margin-top:34px">Pick a part</h2><div class="cards"><a class="card" href="#a"><div class="lbl">Part A</div><h3>Theory</h3><p>Concepts, solved examples, pseudocode, analysis and applications (5 groups, 7 topics).</p></a>
+ <a class="card" href="#b"><div class="lbl">Part B</div><h3>Lab</h3><p>C++ code, dry runs, test cases, sample I/O, growth tables and graphs (4 groups, 6 algorithms).</p></a></div>`;
+}
+function list(p){
+ app.innerHTML=`<div class="lbl">Part ${p.toUpperCase()}</div><h2>${p==='a'?'Theory':'Lab'}</h2>`+GP[p].map(([k,n,ids])=>`<h4 style="font:700 14px 'IBM Plex Mono',monospace;color:var(--acc);margin:24px 0 0">${k}. ${n}</h4><div class="cards">`+ids.map(id=>{const t=byId(id);return `<a class="card" href="#${p}-${id}"><h3>${t.n}</h3><p>${t.s}</p><span class="chip">${CHIP[id]}</span></a>`}).join('')+'</div>').join('');
+}
+const sec=(h,b)=>`<div class="sec"><div class="sh"><h4>${h}</h4></div>${b}</div>`;
+function chart(id){
+ const g=GR[id],cols=['var(--acc)','var(--hi)'];
+ const rows=g.ns.map(n=>[n,g.f[0](n),g.f[1](n)]);
+ const all=rows.flatMap(r=>[r[1],r[2]]).map(v=>Math.log10(Math.max(v,1)));const mx=Math.max(...all,1),W=520,H=240,px=40,py=20;
+ const X=i=>px+i*(W-px-20)/(rows.length-1),Y=v=>H-py-(Math.log10(Math.max(v,1))/mx)*(H-2*py);
+ const line=k=>`<polyline fill="none" stroke="${cols[k-1]}" stroke-width="3" points="${rows.map((r,i)=>X(i)+','+Y(r[k])).join(' ')}"/>`;
+ const svg=`<svg viewBox="0 0 ${W} ${H+30}" style="width:100%;max-width:560px"><rect x="${px}" y="${py}" width="${W-px-20}" height="${H-2*py}" fill="none" stroke="var(--line)"/>${line(1)}${line(2)}`+
+  rows.map((r,i)=>`<text x="${X(i)}" y="${H-4}" font-size="10" text-anchor="middle" fill="var(--mute)">${r[0]>=1e4?r[0].toExponential(0):r[0]}</text>`).join('')+
+  `<text x="${px}" y="${H+22}" font-size="11" fill="${cols[0]}">■ ${g.h[1]}</text><text x="${px+230}" y="${H+22}" font-size="11" fill="${cols[1]}">■ ${g.h[2]}</text><text x="6" y="${py+4}" font-size="10" fill="var(--mute)">log scale</text></svg>`;
+ return `<table><tr>${g.h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr><td>${r[0].toLocaleString('en-IN')}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td></tr>`).join('')}</table>
+ <p class="sub">Theoretical operation counts (not measured time). Replace with your own measured timings from your C++ runs.</p>${svg}`;
+}
+function topic(p,id){
+ const t=byId(id);if(!t||(p==='b'&&!t.lab)){home();return}
+ const S=[],ref='<ul><li>Anany Levitin, <i>Introduction to the Design and Analysis of Algorithms</i></li><li>Cormen et al., <i>Introduction to Algorithms</i></li></ul>';
+ const sol=SOL[id];
+ if(p==='a'){
+  S.push(sec('1 Introduction',`<p>${t.intro}</p>`),sec('2 Description',`<p>${esc(t.desc).replace(/\n/g,'<br>')}</p>`),
+  sec('3 Examples (solved step by step)',sol.map((s,i)=>`<p><b>Example ${i+1}:</b> ${esc(s[0]).replace(/\n/g,'<br>')}</p><pre>${esc(s[1])}\n⇒ ${esc(s[2])}</pre>`).join('')),
+  sec('4 Algorithm (pseudocode)',`<pre>${esc(t.algo)}</pre>`),
+  sec('5 Time complexity analysis',`<p>${t.cx||'Every divide-and-conquer recurrence of the form T(n) = aT(n/b) + f(n) is solved in O(1) steps by comparing f(n) with n^(log_b a). It replaces the longer recursion-tree or substitution method.'}</p>`),
+  sec('6 Applications',`<p>${t.apps}</p>`),sec('References',ref));
+ }else{
+  S.push(sec('1 Introduction',`<p>${t.intro}</p>`),sec('2 Problem definition',`<p>${t.prob}</p>`),
+  sec('3 C++ code',`<p class="sub">Source code link: add your Google Drive / GitHub URL here (set to “Anyone with the link can view”).</p><pre>${esc(t.code)}</pre>`),
+  sec('4 Dry run / execution trace',`<p><b>Input:</b> ${esc(sol[0][0]).replace(/\n/g,'<br>')}</p><pre>${esc(sol[0][1])}</pre>`),
+  sec('5 Test cases',`<table><tr><th>Type</th><th>Input</th><th>Expected output</th></tr>${t.tests.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`),
+  sec('6 Sample input and output',sol.map((s,i)=>`<p><b>Test ${i+1}</b></p><pre>Input : ${esc(s[0])}\nOutput: ${esc(s[2])}</pre>`).join('')),
+  sec('7 Time complexity analysis',`<p>${t.cx}</p>`),
+  sec('8 Performance observation',chart(id)+`<p class="sub">Timing snippet for your own measurements:</p><pre>auto t0 = chrono::high_resolution_clock::now();\n/* call the algorithm here */\nauto t1 = chrono::high_resolution_clock::now();\ncout &lt;&lt; chrono::duration&lt;double, milli&gt;(t1 - t0).count() &lt;&lt; " ms\\n";</pre>`),
+  sec('9 Comparison with an alternative approach',`<p>${t.cmp}</p>`),sec('10 Conclusion',`<p>${t.concl}</p>`),sec('References',ref));
+ }
+ app.innerHTML=`<div class="lbl">Part ${p.toUpperCase()} · ${p==='a'?'Theory':'Lab'}</div><h2>${t.n}</h2><p class="sub">${t.s}</p>`+S.join('');
+}
+function route(){
+ const k=(location.hash||'#home').slice(1);cur=k;
+ if(k==='home')home();else if(k==='a'||k==='b')list(k);
+ else{const m=k.match(/^([ab])-(.+)$/);m?topic(m[1],m[2]):(cur='home',home())}
+ drawSide();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
