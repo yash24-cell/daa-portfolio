@@ -49,7 +49,112 @@ table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-
 footer{padding:22px 30px;color:var(--mute);font-size:13px}
 .th{background:none;border:1px solid rgba(255,255,255,.25);color:var(--sidet);border-radius:8px;padding:5px 10px;cursor:pointer;margin-top:18px;font-size:12px}
 @media(max-width:760px){.layout{flex-direction:column}aside{width:100%;height:auto;position:static}main{padding:24px 16px 50px}}
-</style>
+/* KLE UNIVERSITY PORTFOLIO REDESIGN */
+body {
+  background: #080d16;
+  color: #f5f5f5;
+  background-image: none;
+}
+
+body::before {
+  content: "KLE TECHNOLOGICAL UNIVERSITY  |  DESIGN AND ANALYSIS OF ALGORITHMS";
+  display: block;
+  background: #101b2d;
+  color: #e8c56b;
+  padding: 16px 22px;
+  text-align: center;
+  font: 600 12px 'IBM Plex Mono', monospace;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #34445b;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+aside {
+  width: 250px;
+  background: #101b2d;
+  border-right: 1px solid #34445b;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  padding: 55px 5%;
+}
+
+.hero {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 82px);
+  color: #fff;
+}
+
+.hero mark {
+  background: linear-gradient(transparent 65%, #c9a64c 65%);
+}
+
+.lbl {
+  color: #d7b75e;
+}
+
+.facts div, .card, .sec {
+  background: #121e30;
+  border-color: #34445b;
+  color: #f5f5f5;
+}
+
+.term {
+  background: #050a12;
+  border: 1px solid #34445b;
+}
+
+h2, .card h3 {
+  color: #fff;
+}
+
+.sub, .card p {
+  color: #b4c0d0;
+}
+
+footer {
+  background: #101b2d;
+  text-align: center;
+}
+
+@media(max-width:760px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  aside {
+    width: 100%;
+    height: auto;
+    position: static;
+  }
+
+  main {
+    width: 100%;
+    padding: 28px 16px;
+  }
+
+  .hero {
+    min-height: 55vh;
+  }
+
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}</style>
 </head>
 <body>
 <div class="layout"><aside id="side"></aside><main id="app"></main></div>
